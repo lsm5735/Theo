@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { DICT, Lang, DictKey } from "@/lib/translations";
 
 interface LangCtx {
@@ -18,11 +18,7 @@ const LangContext = createContext<LangCtx>({
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ko");
 
-  useEffect(() => {
-    const saved = localStorage.getItem("lang") as Lang | null;
-    if (saved === "en") setLangState("en");
-  }, []);
-
+  // 언어 전환 버튼을 없앴으므로 항상 한국어. (예전에 EN 을 골라 저장된 값은 무시한다)
   function setLang(l: Lang) {
     setLangState(l);
     localStorage.setItem("lang", l);

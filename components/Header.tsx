@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { useLang } from "@/contexts/LangContext";
 
 const NAV = [
   { label: "Show", href: "/show" },
@@ -18,7 +17,6 @@ const ABOUT_LINKS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { lang, setLang } = useLang();
   const pathname = usePathname();
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
@@ -83,11 +81,6 @@ export default function Header() {
 
           {/* Right */}
           <ul className="flex gap-x-6 md:gap-x-8 items-center">
-            <li className="flex">
-              <button onClick={() => setLang(lang === "ko" ? "en" : "ko")} className="underlined cursor-pointer" aria-label="Language">
-                {lang === "ko" ? "EN" : "KO"}
-              </button>
-            </li>
             <li className="flex md:hidden">
               <button
                 className="underlined flex cursor-pointer items-center gap-x-2"
